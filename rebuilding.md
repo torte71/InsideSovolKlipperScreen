@@ -51,11 +51,11 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
 
 ### Downloading and flashing the image
 - ~~Decide if you want to use Debian-Trixie or Ubuntu-Noble as a base:~~\
-  As of 2026-05-26: Do not use the Ubuntu-Resolute image yet: Klipper is not yet compatible with python-3.14!\
-  Stay with Debian Trixie for now.
+  As of 2026-12-02: Some Klipper extensions (e.g. moonraker-obico) are not yet compatible with python-3.14!\
+  In doubt, stay with Debian Trixie for now.
   - Images used for testing:
-    - [Armbian 26.5.1 Trixie Minimal / IOT](https://dl.armbian.com/mksklipad50/Trixie_current_minimal)
-    - ~~Armbian 26.5.1 Noble Minimal / IOT~~
+    - [Armbian 26.11.3 Trixie Minimal / IOT](https://dl.armbian.com/mksklipad50/Trixie_current_minimal)
+    - ~~Armbian 26.11.3 Noble Minimal / IOT~~
     - Older images for the MKS-Klipad50 can be found in the [archive](https://archive.armbian.com/mksklipad50/archive/).\
       See [Custom firmware archive](firmware_custom_archive.html) for setup steps on older image versions.
 - Option 1: Use *Armbian imager* to do the download and flash
@@ -93,6 +93,7 @@ See [Armbian images](armbian_images.html#download-options) for a description of 
 
 ### Initial setup
 - Press the power button to boot the device
+- Press Enter to start the first login setup on this console.
 - Answer the account setup questions:
   - Enter root password (e.g. "makerbase"), repeat once more
   - The server image will ask for the "default system command shell"
@@ -205,7 +206,7 @@ ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e5e3", ENV{LIBINPUT_CALIBRATION_MATR
   - Reload udev rules:
     - Execute `sudo udevadm control --reload-rules && udevadm trigger`
   - Restart KlipperScreen:
-    - Execute `sudo service KlipperScreen restart`
+    - Execute `sudo systemctl restart KlipperScreen`
 
 - Set up numpy and matplotlib (required for input shaping)
   - Execute (on recent images like *Trixie/Noble* or newer):
@@ -226,7 +227,7 @@ make
 sudo make flash
 sudo cp ./scripts/klipper-mcu.service /etc/systemd/system/
 sudo systemctl enable klipper-mcu.service
-sudo service klipper restart
+sudo systemctl restart klipper
 ```
 
 - Compile Klipper for "mcu" (the printer board)  
@@ -258,6 +259,13 @@ cd
 ```
 >
 > And when you are done, execute `exit` to switch back to the default user.
+
+  * Instead of separately downloading each of the packages below, you can fetch and unpack the whole archive:
+```
+wget https://torte71.github.io/InsideSovolKlipperScreen/files/sovolize.tar.bz2
+tar -xvaf sovolize.tar.bz2
+cd sovolize
+```
 
   * **Beeps when pressing touchscreen**
     * Uses [makerbase-beep-service.deb](files/makerbase-beep-service.deb)
@@ -334,12 +342,12 @@ Mainsail and Fluidd store their settings in a database: `~/printer_data/database
 (These also contain metadata for the existing gcode files, like thumbnails, print settings, etc.)
 
 In most cases it is possible to copy your old database, but you should stop the moonraker service before doing this:
-- Stop moonraker service: `sudo service moonraker stop`
-- Ensure moonraker really has stopped: `sudo service moonraker stop`
+- Stop moonraker service: `sudo systemctl stop moonraker`
+- Ensure moonraker really has stopped: `sudo systemctl stop moonraker`
   - Make sure the output reads "Active: inactive (dead)" and **not** "Active: active (running)"
 - Make a backup of the "database" directory: `cp -a ~/printer_data/database ~/printer_data/database.bak`
 - Copy your old "moonraker-sql.db" (and possibly other files existing in your old "database" directory) into the "database" directory
-- Restart moonraker: `sudo service moonraker stop`
+- Restart moonraker: `sudo systemctl stop moonraker`
 - If that does not work
   - Try rebooting the device
   - Revert to the old database if you encounter problems

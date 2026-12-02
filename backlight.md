@@ -81,8 +81,8 @@ screen_off_devices: Backlight
 ```
   - Use \<CTRL+X\>, "Y" and \<RETURN\> to save and exit
 - **Restart Moonraker and Klipperscreen services:**
-  - Execute `sudo service moonraker restart`
-  - Execute `sudo service KlipperScreen restart`
+  - Execute `sudo systemctl restart moonraker`
+  - Execute `sudo systemctl restart KlipperScreen`
   - Or just reboot (esp. if you didn't reboot after adding the udev rule)
 
 ## Option b) Indirect access via backlight device driver
