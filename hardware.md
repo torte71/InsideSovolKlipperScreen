@@ -26,6 +26,7 @@ These single board computers are built by Makerbase and sold as Sovol's "Klipper
 - 2 x USB-2, 1 x USB-3, 1 x USB-C
 - External SPI port
 - WiFi (rtl8723bs or bcm43430, 2.4Ghz, 54MB/s, 802.11b/g)
+- Bluetooth 4.1 + BTLE (AP6212 / BCM43430A1)
 - 2 status-LEDs ("gpio-leds" via rk805 gpio-controller)
 - System on eMMC card
 - Internal I2C bus
