@@ -22,7 +22,7 @@ parent: Original firmware (by Sovol)
     - All standard kernels are incompatible:
       - Screen stays black
       - WiFi is not working
-      - "/dev/spidev*" is not created (ADXL543 acceleration sensor requires spidev)
+      - "/dev/spidev*" is not created (ADXL345 acceleration sensor requires spidev)
   - **Fix:**
     - **Revert to old kernel**  
       See [Factory reset using Sovol’s armbian-update.deb](bootloop.html#factory-reset-using-sovols-armbian-updatedeb)
@@ -45,6 +45,11 @@ parent: Original firmware (by Sovol)
       - Option b) Keep just that kernel-version (allows updating "System"):  
            `sudo apt-mark hold linux-image-edge-rockchip64 linux-dtb-edge-rockchip64`
       - Option c) Freeze the kernel using "armbian-config".
+
+## Klipper-0.12.80+ (secondary mcu update)
+Updating Klipper can require compiling the secondary mcu service (running on the klipad50) or flashing the printer board (mcu).
+
+See [Updating Klipper](updating_klipper.html) for a guide.
 
 
 ## Armbian Buster: End Of Life
@@ -76,7 +81,7 @@ Other options are:
 
 
 ## Moonraker Timelapse
-The moonraker timelapse script has a dependency check at the starts, which prevents the installation on the outdated Armbian buster version.
+The moonraker timelapse script has a dependency check at the start, which prevents the installation on the outdated Armbian buster version.
 By removing that check, it should be possible to install the timelapse script.
 See Gergo's [Youtube guide](https://www.youtube.com/watch?v=86CFV_CbrvQ&t=457s)
 

@@ -26,7 +26,7 @@ WantedBy=multi-user.target
 
 ## /root/set-timezone.sh
   * Update timezone to that from `/home/mks/target_timezone.txt`
-  * Fetches time via NTP every 3 seconds, effectively spams syslog
+  * Syncs time once via NTP (ntpdate) and logs status messages every 3 seconds, effectively spamming syslog
 
 ```
 #!/bin/bash

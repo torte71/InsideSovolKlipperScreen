@@ -40,7 +40,7 @@ If you have successfully booted from the USB-stick, the output will read
 
 If the output reads
 ```
-/dev/mmcblk1p2 on / type ext4 (rw,noatime,errors=remount-ro,commit=1)`
+/dev/mmcblk1p2 on / type ext4 (rw,noatime,errors=remount-ro,commit=1)
 ```
 then you didn't have luck and need to try other ways.
 
@@ -83,6 +83,8 @@ Try using different USB ports, if booting the pen-drive fails.
 setenv boot_targets usb
 boot
 ```
+  - To check if the pen-drive is detected as a storage device on a certain USB port, use `usb start` on first test and `usb reset` for following tests.
+  - Different bootloader versions had different USB ports not working, but there was always at least one working port.
 
 ## Boot from USB-stick with unbootable eMMC
 
