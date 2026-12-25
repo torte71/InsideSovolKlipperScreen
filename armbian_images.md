@@ -54,20 +54,21 @@ That means, that the kernel (and related stuff) can now simply be updated just l
       - There seems to be a bug in current kernels, which does not initialize the driver correctly. Once this gets resolved, I will add backlight support to the devicetree.
 
 ## Resolved issues
-  - ~~IRQ#33 / IRQ#40 "nobody cared"~~
-    - Original image behaviour: IRQ Exception (IRQ#58 instead)
-    - These IRQs cause an unhandled IRQ exception some seconds after boot.\
-      When this happens, RTC and power button stop working
-  - ~~Power button~~
-    - Original image behaviour: Not working (kernel lacks required option)
-    - Pressing this button short now safely shuts down the device (or keep it pressed for 3 seconds to force power off)
-  - ~~RTC (hwclock)~~
-    - Original image behaviour: Not working
-    - The "hwclock" command does now work correctly
-  - ~~Bluetooth~~
-    - Original image behaviour: Not working
-    - Only works on v1.2 boards
-    - The bluetooth hardware can be used e.g. with the `bluez` package
+  - Solved in Armbian v26.11.10:
+    - ~~IRQ#33 / IRQ#40 "nobody cared"~~
+      - Original image behaviour: IRQ Exception (IRQ#58 instead)
+      - These IRQs cause an unhandled IRQ exception some seconds after boot.\
+	When this happens, RTC and power button stop working
+    - ~~Power button~~
+      - Original image behaviour: Not working (kernel lacks required option)
+      - Pressing this button short now safely shuts down the device (or keep it pressed for 3 seconds to force power off)
+    - ~~RTC (hwclock)~~
+      - Original image behaviour: Not working
+      - The "hwclock" command does now work correctly
+    - ~~Bluetooth~~
+      - Original image behaviour: Not working
+      - Only works on v1.2 boards
+      - The bluetooth hardware can be used e.g. with the `bluez` package
   - ~~RTL8152-USB3-ethernet adapter on USB3-port~~
     - USB-3 issues seem to have disappeared
 
