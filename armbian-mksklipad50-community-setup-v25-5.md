@@ -104,7 +104,7 @@ The next steps are **only required for the minimal image**
     - Execute `apt update && apt -y install network-manager`
   - Disable networkd:
     - Execute `systemctl disable systemd-networkd.service`
-  - Update neplan config
+  - Update netplan config
     - Execute `sed -i "/renderer:/ s/networkd/NetworkManager/" /etc/netplan/*.yaml`
 
 ### Preparing Klipper setup
@@ -230,7 +230,7 @@ Now you should have a working Klipper installation (with just a basic "printer.c
 {: .note }
 > The next steps need to be done as root. Execute
 >
-````
+```
 sudo su
 cd
 ```
@@ -313,11 +313,11 @@ Mainsail and Fluidd store their settings in a database: `~/printer_data/database
 
 In most cases it is possible to copy your old database, but you should stop the moonraker service before doing this:
 - Stop moonraker service: `sudo service moonraker stop`
-- Ensure moonraker really has stopped: `sudo service moonraker stop`
+- Ensure moonraker really has stopped: `sudo service moonraker status`
   - Make sure the output reads "Active: inactive (dead)" and **not** "Active: active (running)"
 - Make a backup of the "database" directory: `cp -a ~/printer_data/database ~/printer_data/database.bak`
 - Copy your old "moonraker-sql.db" (and possibly other files existing in your old "database" directory) into the "database" directory
-- Restart moonraker: `sudo service moonraker stop`
+- Restart moonraker: `sudo service moonraker start`
 - If that does not work
   - Try rebooting the device
   - Revert to the old database if you encounter problems

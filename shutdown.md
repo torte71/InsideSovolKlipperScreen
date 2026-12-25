@@ -37,7 +37,7 @@ These scripts are not limited to Sovol's KlipperScreen, they can be used with an
   * Python from the [Microsoft store](https://apps.microsoft.com/detail/9pjpw5ldxlz5?hl=en-us) or from <https://www.python.org/>
   * For passwordless login (optional, but recommended):
     * ssh key on the KlipperScreen device to allow passwordless login
-    * modified /etc/sudoers.conf to allow passwordless shutdown
+    * modified /etc/sudoers to allow passwordless shutdown
 
 ## The files
   * `hs110_off.cmd`: Sends a power off command to the HS110 wifi plug
@@ -96,7 +96,7 @@ rem set PASSWORD=
 rem #### nothing should be changed below here
 
 rem MKSPI: allow user "mks" to shutdown/reboot/halt (without "sudo" asking for a password):
-rem        add following to /etc/sudoers.conf (run "visudo"):
+rem        add following to /etc/sudoers (run "visudo"):
 rem        mks ALL=NOPASSWD: /sbin/halt, /sbin/reboot, /sbin/poweroff
 
 set POWERCMD="sudo poweroff"
@@ -175,7 +175,7 @@ call hs110_off
     * Enter "makerbase" as password
   * Copy the public key into `~/.ssh/authorized_keys`:
     * Execute `mkdir -p .ssh`
-    * Execute `nano .ssh/autorized_keys`
+    * Execute `nano .ssh/authorized_keys`
     * Paste your public key (the gibberish line saved into `printer_pubkey.txt`)
     * Press `CTRL`+`X` to exit
     * Press `Y` to confirm saving
@@ -190,7 +190,7 @@ call hs110_off
   * You should now be logged into the KlipperScreen without any further input/password prompts.  
     If not, then you've either made a mistake copying the public key to the `authorized_keys` file or selected a wrong private key file.
 
-## Preparing `/etc/sudoers.conf`
+## Preparing `/etc/sudoers`
   * Execute `sudo visudo`
   * Append following line in the editor that just opened:
   * `mks ALL=NOPASSWD: /sbin/halt, /sbin/reboot, /sbin/poweroff`
@@ -207,11 +207,11 @@ call hs110_off
     * Python has to be registered to execute `.py` files.  
     If that does not work:
       * Locate the python binary (e.g. `c:\python\pythonw.exe`)
-      * Adjust `hs110_on.cmd` to point to this executable:
+      * Adjust `hs110_off.cmd` to point to this executable:
         * `c:\python\pythonw.exe tplink_smartplug.py -t 192.168.1.60 -c off`
       * Adjust `hs110_on.cmd` to point to this executable:
         * `c:\python\pythonw.exe tplink_smartplug.py -t 192.168.1.60 -c on`
 
 # Linux version
-Linux versions of these scripts are [available here](shutdown_linux).
+Linux versions of these scripts are [available here](shutdown_linux.html).
 

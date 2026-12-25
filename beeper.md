@@ -28,8 +28,9 @@ In order to not break the touchscreen beeps, I prefer option b) using the extern
 ## System setup (set access rights, export gpio pin)
   * Requires udev rule to change rights for gpio access
     * Based on solution by "MikeDK" on <https://forums.raspberrypi.com/viewtopic.php?t=9667>
-    * Create `/etc/udev/rules.d/90-gpio.rules`:
+    * Create `/etc/udev/rules.d/90-gpio.rules` (this also contains the required line for the [backlight fix](backlight.html#installation):
 ```
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", MODE="0660", GROUP="dialout"
 SUBSYSTEM=="gpio", KERNEL=="gpiochip*", ACTION=="add", PROGRAM="/bin/sh -c 'chown root:dialout /sys/class/gpio/export /sys/class/gpio/unexport ; chmod 220 /sys/class/gpio/export /sys/class/gpio/unexport'"
 SUBSYSTEM=="gpio", KERNEL=="gpio*", ACTION=="add", PROGRAM="/bin/sh -c 'chown root:dialout /sys%p/active_low /sys%p/direction /sys%p/edge /sys%p/value ; chmod 660 /sys%p/active_low /sys%p/direction /sys%p/edge /sys%p/value'"
 ```
@@ -131,7 +132,7 @@ gcode:
 [gcode_macro M600]
 gcode:
     RESPOND TYPE=echo MSG="Change filament"
-    BEEP BC=3 BD=1 BP=0.1
+    BEEP BC=3 BD=1 PD=0.1
     SAVE_GCODE_STATE NAME=M600_state
     PAUSE
     RESTORE_GCODE_STATE NAME=M600_state

@@ -52,9 +52,9 @@ sudo su
   - Execute `apt -y install armbian-bsp-cli-mksklipad50-current linux-u-boot-mksklipad50-current`
 
 - Force updating bootloader
-  - Execute `sed -i "/^FORCE_UBOOT_UPDATE/ s/=.*/=yes/" /etc/armbian-release`
+  - Execute `printf "\nFORCE_UBOOT_UPDATE=yes\n" >> /etc/armbian-release`
   - Execute `dpkg-reconfigure linux-u-boot-mksklipad50-current`
-  - Execute `sed -i "/^FORCE_UBOOT_UPDATE/ s/=.*/=/" /etc/armbian-release`
+  - Execute `sed -i '$ d' /etc/armbian-release`
 
 - Load rk805 module at boot (makes status-LEDs work)
   - Execute `echo "pinctrl-rk805" >> /etc/modules`
@@ -96,7 +96,7 @@ sudo su
 - Force updating bootloader
   - Execute `sed -i "/^FORCE_UBOOT_UPDATE/ s/=.*/=yes/" /etc/armbian-release`
   - Execute `dpkg-reconfigure linux-u-boot-mksklipad50-current`
-  - Execute `sed -i "/^FORCE_UBOOT_UPDATE/ s/=.*/=/" /etc/armbian-release`
+  - Execute `sed -i '$ d' /etc/armbian-release`
 
 - Reboot
   - Execute `reboot`

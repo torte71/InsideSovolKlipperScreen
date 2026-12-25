@@ -181,7 +181,7 @@ dpkg -i klipad50-dtb-fix.deb
 ```
 cd
 git clone https://github.com/dw-0/kiauh
-cd /kiauh
+cd kiauh
 ./kiauh.sh
 ```
   - Use the default setting for *every* question (i.e. just press ENTER, unless it asks for a password)
@@ -268,7 +268,7 @@ Now you should have a working Klipper installation (with just a basic "printer.c
 {: .note }
 > The next steps need to be done as root. Execute
 >
-````
+```
 sudo su
 cd
 ```

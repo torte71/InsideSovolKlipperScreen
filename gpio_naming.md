@@ -33,7 +33,7 @@ lane  2 = A2  |  lane 10 = B2  |  lane 18 = C2  |  lane 26 = D2
 lane  3 = A3  |  lane 11 = B3  |  lane 19 = C3  |  lane 27 = D3
 lane  4 = A4  |  lane 12 = B4  |  lane 20 = C4  |  lane 28 = D4
 lane  5 = A5  |  lane 13 = B5  |  lane 21 = C5  |  lane 29 = D5
-lane  6 = A6  |  lane 14 = B6  |  lane 22 = C6  |  lane 20 = D6
+lane  6 = A6  |  lane 14 = B6  |  lane 22 = C6  |  lane 30 = D6
 lane  7 = A7  |  lane 15 = B7  |  lane 23 = C7  |  lane 31 = D7
 ```
 

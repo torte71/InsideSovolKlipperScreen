@@ -43,7 +43,7 @@ sudo su
 > And when you are done, execute `exit` to switch back to the default user.
 
 
-The bootloader ("u-boot") on the boot partition has to be updated from v2022.07 to v2025.01.
+The bootloader ("u-boot") on the boot partition has to be updated from v2022.07 to v2025.01 (or newer).
 
 To do this, the u-boot binary package first has to be updated:
 ```
@@ -52,7 +52,7 @@ apt update && apt -y upgrade
 
 Then the boot partition has to be updated:
 ```
-echo "FORCE_UBOOT_UPDATE=yes">>/etc/armbian-release ; dpkg-reconfigure linux-u-boot-mksklipad50-current ; sed -i '$ d' /etc/armbian-release
+printf "\nFORCE_UBOOT_UPDATE=yes\n" >> /etc/armbian-release ; dpkg-reconfigure linux-u-boot-mksklipad50-current ; sed -i '$ d' /etc/armbian-release
 ```
 
 Now it should be safe to update all components again.

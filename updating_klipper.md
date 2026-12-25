@@ -43,7 +43,7 @@ make menuconfig
     * Bootloader offset: 28KiB bootloader
     * Communication interface: Serial (on USART1 PA10/PA9)
 ```
-  # make clean ; make
+  make clean ; make
 ```
   - Copy "out/klipper.bin" to SD-card and rename it (must end in ".bin").  
     !!! Use a different name than that from prior updates (e.g. add some random numbers) !!!  
@@ -69,7 +69,7 @@ Some info about SD-cards taken from [here](https://forum.sovol3d.com/t/sv06-main
 
 ## SD-card formatting
 
-{: .note :}
+{: .note }
 > Use these steps only if your card is max. 32GB sized.\
 > If your card is bigger than 32GB, skip these steps and continue with [Partitioning the SD-card](#partitioning-the-sd-card).
 
@@ -85,7 +85,7 @@ Some info about SD-cards taken from [here](https://forum.sovol3d.com/t/sv06-main
 
 ## Partitioning the SD-card
 
-{: .note :}
+{: .note }
 > Use these steps only if your card is bigger than 32GB.\
 > For smaller cards follow the [SD-card formatting](#sd-card-formatting) steps.
 

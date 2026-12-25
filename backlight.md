@@ -16,7 +16,7 @@ parent: Hardware
 By default, the screensaver does not turn off the backlight on this device.
 But there are different approaches how that can be achieved:
 
-**Option a) Direkt access via GPIOs**
+**Option a) Direct access via GPIOs**
 
 - Advantages:
   - Works with XOrg and Wayland
@@ -34,7 +34,7 @@ But there are different approaches how that can be achieved:
   - Does not work with Wayland (unless you code your own screensaver)
   - Requires devicetree modification
 
-## Option a) Direkt access via GPIOs
+## Option a) Direct access via GPIOs
 
 Backlight can be switched by writing either "0" or "1" to gpio101 (a.k.a. "gpiochip3/gpio5", see [GPIO-naming](gpio_naming.html)). For this to work, gpio101 a) needs to be writeable by the current user and b) must not be in use by the backlight device driver.
 
@@ -55,6 +55,7 @@ This approach works for all image versions (including Sovol's original image).
   - Execute `sudo nano /etc/udev/rules.d/90-gpio.rules`
   - Add following line:\
     `SUBSYSTEM=="gpio", KERNEL=="gpiochip*", MODE="0660", GROUP="dialout"`
+    - Note: If you want to use the [Beeper mod](beeper.html) as well, use only the `90-gpio.rules` rules shown there, it covers both fixes.
   - Use \<CTRL+X\>, "Y" and \<RETURN\> to save and exit
   - Reboot
 - **Define Moonraker power device**
@@ -111,7 +112,7 @@ and recent Armbian images for MKS-PI or MKS-Klipad50 (bookworm, trixie, noble, j
 #### Installation
 
 To enable backlight switching:
-- Revert the changes from [Direkt access via GPIOs](#a-direkt-access-via-gpios) (if you have implemented that before)
+- Revert the changes from [Direct access via GPIOs](#option-a-direct-access-via-gpios) (if you have implemented that before)
 - Download the script: `wget https://torte71.github.io/InsideSovolKlipperScreen/files/backlight-fix`
 - Install: `sudo bash backlight-fix install`
 - Uninstall:  `sudo bash backlight-fix remove`
