@@ -67,5 +67,5 @@ was_interrupted = False
   * It is also possible to flash the eMMC card without the eMMC adapter by booting from a thumb drive, but it is more complicated:
     * ThomasOlsson's guide using a single thumb drive: <https://github.com/TomasOlsson/BrickedSv07-Sv07Plus>
     * vasyl83's guide using two thumb drives: <https://github.com/vasyl83/SV07update>
-    * You may also want to take a look on my guides how to [boot from external devices](booting.html) or [getting access](access.md) (both are quite technical)
+    * You may also want to take a look on my guides how to [boot from external devices](booting.html) or [getting access](access.html) (both are quite technical)
 

@@ -26,7 +26,7 @@ Pros:
 
 Cons:
 - Not working with Debian Trixie (rotation)
-- Wayland does not support DPMI blanking
+- Wayland does not support DPMS blanking
 - Wayland is less tested
 
 ## Setup
@@ -35,7 +35,7 @@ Cons:
 
 The simplest way is using KIAUH.
 
-During KlipperScreen you will be asked wether to use XOrg (default) or Wayland.\
+During KlipperScreen you will be asked whether to use XOrg (default) or Wayland.\
 Just choose Wayland there.
 
 If you have already set up KlipperScreen, you can deinstall it and then reinstall it using KIAUH
@@ -120,8 +120,8 @@ Note about **cage 0.2.0**
 
 Note about **screensaver**
 - There is no real screensaver support yet
-- Consider the [backlight-gpio](backlight.html#a-direkt-access-via-gpios) approach for KlipperScreen.
-- Incomplete recipe: You may implement your own screensaver using "swayidle", e.g. if you use the [backlight-device](backlight.html#b-indirect-access-via-backlight-device-driver) approach.
+- Consider the [backlight-gpio](backlight.html#option-a-direct-access-via-gpios) approach for KlipperScreen.
+- Incomplete recipe: You may implement your own screensaver using "swayidle", e.g. if you use the [backlight-device](backlight.html#option-b-indirect-access-via-backlight-device-driver) approach.
   - Install: `sudo apt install swayidle`
   - Execute `sudo chown mks:mks /sys/class/backlight/backlight/bl_power`
   - Execute `swayidle timeout 300 'echo 4 > /sys/class/backlight/backlight/bl_power' resume 'echo 0 > /sys/class/backlight/backlight/bl_power'`\

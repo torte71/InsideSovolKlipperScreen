@@ -16,7 +16,7 @@ nav_order: 6
 
 To change the timezone, execute `sudo dpkg-reconfigure tzdata`.
 
-It is also possible to run `armbian-config` and change the timezon in the "Localisation" menu.
+It is also possible to run `armbian-config` and change the timezone in the "Localisation" menu.
 
 ## Sovol image: Timezone updates spamming syslog
 

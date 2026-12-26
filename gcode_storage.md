@@ -53,7 +53,7 @@ But it is possible to mount the usb-drive directly to `~/printer_data/gcodes`. T
   * Have a look at mainsails "G-CODE FILES" tab:  
      It should show a new subdirectory called "USB" (there can be more, e.g. USB_1, USB_2, etc.).
     * Use the "refresh current directory" button (the round arrow).  
-     Sometimes this is required 2-3 times before it is really shows the actual content.
+     Sometimes this is required 2-3 times before it really shows the actual content.
     * If no "USB" subdirectory shows up, the drive could have a problem.  
      You may consider using a different one right from the start - or just continue and see if it works.
   * Use putty or ssh to log into the device.

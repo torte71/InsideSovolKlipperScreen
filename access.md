@@ -96,14 +96,14 @@ boot
         * Make sure that the ethernet port really belongs to your home network. Some ports on your router may use the guest network instead, a connection will not be possible in that case.
         * On the KlipperScreen, press the "Menu" icon, then the "Network" icon.
         * If your ethernet adapter works, it will show up in that network screen.
-    * Check the IP-adress:
+    * Check the IP-address:
       * On the KlipperScreen, press the "Menu" icon, then the "Network" icon.
-      * Beneath the connection you will find the IP-adress (in doubt, use IPv4). It will look like "192.168.1.123" (3 blocks of max. 3 digits, divided by a point)
+      * Beneath the connection you will find the IP-address (in doubt, use IPv4). It will look like "192.168.1.123" (3 blocks of max. 3 digits, divided by a point)
     * Download and start putty
-    * In the "Host name" field enter the the IP-address, that you've just found out (see above).
+    * In the "Host name" field enter the IP-address, that you've just found out (see above).
     * It will ask you "login as:". Enter `mks` as the username, then enter the password `makerbase`.
     * Caveats:
-      * Sometimes putty will open a window with a warning that the connection has changed and may be insecure. Don't worry, this is normal after reinstalling the KlipperScreen. Just accept it, when asks wether it should continue.
+      * Sometimes putty will open a window with a warning that the connection has changed and may be insecure. Don't worry, this is normal after reinstalling the KlipperScreen. Just accept it, when asks whether it should continue.
       * Using the name "mkspi" instead of numerical IP-address is possible, but can be troublesome:
         * If there are multiple devices with that name, your PC can't know to which it should connect.
         * If the numerical IP-address changes, the name "mkspi" will still point to the old address for some time, because it is cached. The easiest fix is to reboot your PC.

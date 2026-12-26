@@ -63,7 +63,7 @@ More triggers are available through kernel modules
 - [ledtrig-backlight](https://www.kernel.org/doc/Documentation/devicetree/bindings/leds/backlight/gpio-backlight.yaml): Turns on/off when the screen is blanked/unblanked
 - [ledtrig-pattern](https://www.kernel.org/doc/Documentation/devicetree/bindings/leds/leds-trigger-pattern.txt): Customizable blinking pattern, [ABI](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-led-trigger-pattern)
 - [ledtrig-tty](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-led-trigger-tty): Trigger by TTY activity
-- [ledtrig-gpio](https://www.kernel.org/doc/Documentation/devicetree/bindings/leds/common.yaml): Default triggers as decribed above
+- [ledtrig-gpio](https://www.kernel.org/doc/Documentation/devicetree/bindings/leds/common.yaml): Default triggers as described above
 - [ledtrig-transient](https://www.kernel.org/doc/Documentation/leds/ledtrig-transient.txt)
 - [ledtrig-oneshot](https://docs.kernel.org/leds/ledtrig-oneshot.html), [ABI](https://www.kernel.org/doc/Documentation/ABI/testing/sysfs-class-led-trigger-oneshot)
 - ledtrig-timer

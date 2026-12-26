@@ -60,10 +60,10 @@ The image was created as described here: [Rebuilding (MKS-PI v24.2)](armbian-mks
   * [Customized dtb](files/rk3328-roc-cc.dtb) for enabling wifi & spidev
   * Default Klipper install: KIAUH, Klipper (v0.12.0-131-gd9043345), Moonraker (v0.8.0-324-ga3e4dac5), Mainsail (v2.10.0), Fluidd (v1.29.0), KlipperScreen (v0.3.9-64-g1c9d82a), Crowsnest (v4.1.6-1-ge96cd46f), G-Code-Shell-Command
   * Numpy for input shaper (see [Vasyl's guide](https://github.com/vasyl83/SV07update#15-accelerometer-input-shaper))
-  * Makerbase/Sovol [additions](sovol_mods#services): makerbase-beep-service, makerbase-automount-service, Powerloss recovery/plr-klipper
+  * Makerbase/Sovol [additions](sovol_mods.html#services): makerbase-beep-service, makerbase-automount-service, Powerloss recovery/plr-klipper
   * Sovol's original [printer.cfg for SV06](https://github.com/Sovol3d/SOVOL_KLIPAD50_SYSTEM/blob/main/klipper_configuration/SV06/printer.cfg)
-  * Screen [rotation](screen#rotation) (portrait mode)
-  * g-code-macro ["BEEP"](beeper) (needs to be activated in printer.cfg, as it is not part of Sovol's original file)
+  * Screen [rotation](screen.html#rotation) (portrait mode)
+  * g-code-macro ["BEEP"](beeper.html) (needs to be activated in printer.cfg, as it is not part of Sovol's original file)
   * Packages and files of the Makerbase/Sovol additions can be found in "/root/sovolize/" for easy install/deinstall using dpkg.
 
 

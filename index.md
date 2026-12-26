@@ -11,6 +11,10 @@ nav_order: 1
 
 # Sovol KlipperScreen (Makerbase MKS KLIPAD50)
 
+### These pages refer to the RK3328 MKS-Klipad50 board, sold by Sovol as "KlipperScreen" for the SV06/SV06+/SV07/SV07+ printer range.\
+### The "ACE" product line (e.g. SV06-ACE) uses a different, RK3308 based board. Those are **NOT** covered by this guide (and as I don't own such a board, I can't tell much about it).
+
+
 ## Hardware
   * [Hardware](hardware.html) description of the MKS Klipad50
   * [GPIO naming](gpio_naming.html)
@@ -24,8 +28,8 @@ nav_order: 1
     * [Sovolized Armbian Klipper Image (MKS-Klipad50 standard v25.8.1)](image.html)
   * [Archive](firmware_custom_archive.html)
     * Armbian standard v25.2.3 Bookworm (MKS-Klipad50)
-      * [Rebuilding (MKS-Klipad50 standard v25.2.3)](armbian-mksklipad50-standard-setup-v25-2.md)
-      * [Sovolized Armbian Klipper Image (MKS-Klipad50 standard v25.2.3)](armbian-mksklipad50-standard-image-v25-2.md)
+      * [Rebuilding (MKS-Klipad50 standard v25.2.3)](armbian-mksklipad50-standard-setup-v25-2.html)
+      * [Sovolized Armbian Klipper Image (MKS-Klipad50 standard v25.2.3)](armbian-mksklipad50-standard-image-v25-2.html)
     * Armbian community v25.5 Bookworm (MKS-Klipad50)
       * THIS VERSION IS **OLDER** THAN ARMBIAN STANDARD V25.2.3 !
       * [Rebuilding (MKS-Klipad50 community v25.5)](armbian-mksklipad50-community-setup-v25-5.html)
@@ -38,7 +42,7 @@ nav_order: 1
       * [Sovolized Armbian Klipper Image (MKS-PI v24.2)](armbian-mkspi-image-v24-2.html)
 
 ## [Original firmware (by Sovol)](firmware_sovol.html)
-  * [Where to download](firmware.html#where-to-download)
+  * [Where to download](firmware_sovol.html#where-to-download)
   * [Update problems](update_problems.html)
     * [System / Kernel (black screen)](update_problems.html#system--kernel-black-screen)
     * [Klipper-0.12.80+ (secondary mcu update)](update_problems.html#klipper-01280-secondary-mcu-update)
@@ -54,7 +58,7 @@ nav_order: 1
     * [makerbase-beep.service](sovol_mods.html#makerbase-beepservice)
     * [makerbase-byid.service](sovol_mods.html#makerbase-byidservice)
     * [makerbase-net-mods.service](sovol_mods.html#makerbase-net-modsservice)
-    * [makerbase-soft-shutdown.md.service](sovol_mods.html#makerbase-soft-shutdownservice)
+    * [makerbase-soft-shutdown.service](sovol_mods.html#makerbase-soft-shutdownservice)
     * [makerbase-timezone-monitor.service](sovol_mods.html#makerbase-timezone-monitorservice)
     * [makerbase-wlan0.service](sovol_mods.html#makerbase-wlan0service)
   * [reverting](sovol_mods.html#reverting)
@@ -71,7 +75,7 @@ nav_order: 1
     * [joescalon SV07+ profile+buildplate](orca_profiles.html#joescalon-sv07-profilebuildplate)
     * [Christian Vicks profiles](orca_profiles.html#christian-vicks-profiles)
     * [Automatic z-offset adjustment per filament](orca_profiles.html#automatic-z-offset-adjustment-per-filament)
-  * [Beeper](beeper.html) macro (for use inKlipper)
+  * [Beeper](beeper.html) macro (for use in Klipper)
   * [Extending storage space for gcode files](gcode_storage.html#expand-g-code-storage-space)
   * [Screen rotation](screen.html) for KlipperScreen/Xorg
   * [Status LEDs](status_leds.html) customization
@@ -103,7 +107,7 @@ nav_order: 1
     * [Boot from USB-stick with unbootable eMMC](booting.html#boot-from-usb-stick-with-unbootable-emmc)
 
 ## Klipper Shutdown
-  * Scripts to safely shutdown.md klipper and power off using HS110 wifi.md power plug
+  * Scripts to safely shutdown klipper and power off using HS110 wifi power plug
     * [Windows version](shutdown.html)
     * [Linux version](shutdown_linux.html)
 

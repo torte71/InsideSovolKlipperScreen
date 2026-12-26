@@ -15,7 +15,7 @@ parent: Rebuilding on Armbian-mainline v25.2 (MKS-PI)
 As the special [DTB file](rk3328-roc-cc_dts.html) for the Klipad50 is not part of the current Armbian images,
 it will be overwritten if you install an updated dtb-package.  
 To work around that, I've added a dpkg hook, which reinstalls the special DTB whenever
-a dtb-packge installation/removal is detected.  
+a dtb-package installation/removal is detected.  
 (Idea based on <https://askubuntu.com/questions/63717/execute-command-after-dpkg-installation>)
 
 You can download and install the [Klipad50-dtb-fix](files/klipad50-dtb-fix.deb) with following commands:

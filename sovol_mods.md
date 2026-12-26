@@ -56,7 +56,7 @@ Thanks to Vasyl Gontar and nubecoder for their additions/corrections to this lis
     * retrieves serial connection
     * used by `makerbase-byid.service`
   * set-timezone.sh
-    * update timezone, fetch time every 3 seconds via NTP (syslog spammer)
+    * updates timezone, syncs time via NTP (every 3 seconds until success), but logs status every 3 seconds (syslog spamming)
     * used by `makerbase-timezone-monitor.service`
   * soft_shutdown.sh
     * sets up GPIOs for "supper" capacitor, effectively does nothing
@@ -92,7 +92,7 @@ Thanks to Vasyl Gontar and nubecoder for their additions/corrections to this lis
 /home/mks/klipper/lib/hidflash/main.c:* This version of hid-flash has been modified to work with Klipper.
 /home/mks/klipper/lib/hidflash/main.c:    printf("Usage: hid-flash <bin_firmware_file> <comport (optional)> <delay (optional)>\n");
 /home/mks/klipper/lib/.gitignore:hidflash/hid-flash
-/home/mks/klipper/scripts/flash_usb.py:    args = ["lib/hidflash/hid-flash", binfile.html)
+/home/mks/klipper/scripts/flash_usb.py:    args = ["lib/hidflash/hid-flash", binfile]
 /home/mks/klipper/scripts/flash_usb.py:        raise error("Error running hid-flash")
 /home/mks/klipper/scripts/flash_usb.py:# Flash via call to hid-flash
 /home/mks/findfiles:find / -xdev -type f -print0 | xargs -0 grep "\<hid-flash\>"
