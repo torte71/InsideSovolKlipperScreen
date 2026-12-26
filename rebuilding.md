@@ -17,7 +17,7 @@ Since February 2025, the MKS-Klipad50 board is natively supported by Armbian.
 
 The required Makerbase kernel patches ported by Maxim Medvedev have been integrated into mainline Armbian in December 2024.
 
-This means, that it is now possible to update the kernel like any other package, no more hazzles with replacing DTB files, etc.
+This means, that it is now possible to update the kernel like any other package, no more hassles with replacing DTB files, etc.
 
 ## Different image options
 
@@ -214,7 +214,7 @@ ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e5e3", ENV{LIBINPUT_CALIBRATION_MATR
 sudo apt install -y python3-numpy python3-matplotlib libatlas3-base libopenblas-dev
 ~/klippy-env/bin/pip install -v numpy
 ```
-  - Note: For older *Bookworm* based images), use `libatlas-base-dev` instead of `libatlas3-base`
+  - Note: For older *Bookworm* based images, use `libatlas-base-dev` instead of `libatlas3-base`
 
 - Set up secondary mcu: (see <https://www.klipper3d.org/RPi_microcontroller.html>)
   - Execute `cd ~/klipper ; make menuconfig`
@@ -253,7 +253,7 @@ Now you should have a working Klipper installation (with just a basic "printer.c
 {: .note }
 > The next steps need to be done as root. Execute
 >
-````
+```
 sudo su
 cd
 ```
@@ -343,11 +343,11 @@ Mainsail and Fluidd store their settings in a database: `~/printer_data/database
 
 In most cases it is possible to copy your old database, but you should stop the moonraker service before doing this:
 - Stop moonraker service: `sudo systemctl stop moonraker`
-- Ensure moonraker really has stopped: `sudo systemctl stop moonraker`
+- Ensure moonraker really has stopped: `sudo systemctl status moonraker`
   - Make sure the output reads "Active: inactive (dead)" and **not** "Active: active (running)"
 - Make a backup of the "database" directory: `cp -a ~/printer_data/database ~/printer_data/database.bak`
 - Copy your old "moonraker-sql.db" (and possibly other files existing in your old "database" directory) into the "database" directory
-- Restart moonraker: `sudo systemctl stop moonraker`
+- Restart moonraker: `sudo systemctl start moonraker`
 - If that does not work
   - Try rebooting the device
   - Revert to the old database if you encounter problems
