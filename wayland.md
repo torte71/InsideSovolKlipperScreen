@@ -25,7 +25,7 @@ Pros:
 - Wayland consumes less CPU power
 
 Cons:
-- Not working with Debian Trixie (rotation)
+- Wayland needs helper script for rotation on Debian Trixie (and newer)
 - Wayland does not support DPMS blanking
 - Wayland is less tested
 
@@ -56,35 +56,37 @@ cd
 
 - **Install required packages:**\
     `apt install -y cage seatd xwayland`
-- **Switch to udev touchscreen rotation**\
-  (This supports both XOrg and Wayland, so it is more flexible)
-  - **Remove "InputClass" section** from `/etc/X11/xorg.conf.d/01-armbian-defaults.conf`\
-    (or comment it out)
-{% raw  %}
+- **Modify KlipperScreen service** to switch XOrg backend to Wayland:\
+  `sudo nano /etc/systemd/system/KlipperScreen.service`
+  - Locate the line\
 ```
-# Default Armbian config
+Environment="KS_XCLIENT=/home/mks/.KlipperScreen-env/bin/python /home/mks/KlipperScreen/screen.py" BACKEND=X
+```
+  - Replace `BACKEND=X` with `BACKEND=W` ("W" is for Wayland, "X" is for XOrg), so it looks like\
+```
+Environment="KS_XCLIENT=/home/mks/.KlipperScreen-env/bin/python /home/mks/KlipperScreen/screen.py" BACKEND=W
+```
+  - Save the file and exit nano
+- **Enable udev touchscreen rotation** and **remove XOrg InputClass rotation**\
+  See [Rotating input driver](screen.html#rotating-input-driver)
+- **Reload udev rules**
+```
+udevadm control --reload-rules && udevadm trigger
+```
 
-Section "Device"
-    Identifier "default"
-    Driver "fbdev"
-    Option "Rotate" "CW"
-EndSection
+Now the display rotation has to be configured.
 
-# now in /etc/udev/rules.d/99-calibration.rules
-#Section "InputClass"
-#    Identifier "libinput touchscreen catchall"
-#    MatchIsTouchscreen "on"
-#    MatchDevicePath "/dev/input/event*"
-#    Driver "libinput"
-#    Option "TransformationMatrix" "0 1 0 -1 0 1 0 0 1"
-#EndSection
-```
-{% endraw  %}
-  - **Create udev rule** for touchscreen rotation: `/etc/udev/rules.d/99-calibration.rules`
-```
-#Bus 004 Device 003: ID 1a86:e5e3 QinHeng Electronics USB2IIC_CTP_CONTROL
-ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e5e3", ENV{LIBINPUT_CALIBRATION_MATRIX}="0 1 0 -1 0 1 0 0 1"
-```
+### Wayland rotation on current images
+E.g. Debian Trixie - cage 0.2.0 (or newer) needs `wlr-randr`:
+
+- **Create rotation script** as described in [Screen rotation](screen.html#alternative-backend-wayland) to
+  - Create the rotation script `/usr/local/bin/rotate-wayland-klipperscreen.sh` 
+  - Add the line `ExecStartPost=/usr/local/bin/rotate-wayland-klipperscreen.sh` to `/etc/systemd/system/KlipperScreen.service`
+- **Restart KlipperScreen**: Execute `systemctl restart KlipperScreen`
+
+### Wayland rotation on older images
+E.g. Debian Bookworm - cage pre 0.2.0 has `-r` rotation parameter:
+
 - **Modify KlipperScreen service**: `/etc/systemd/system/KlipperScreen.service`
   - Replace the line
 ```
@@ -95,32 +97,23 @@ Environment="KS_XCLIENT=/home/mks/.KlipperScreen-env/bin/python /home/mks/Klippe
 Environment="KS_XCLIENT=-rrr /home/mks/.KlipperScreen-env/bin/python /home/mks/KlipperScreen/screen.py" BACKEND=W
 ```
   - Don't overlook the `-rrr` and `BACKEND=` option ;)
-- **Reload udev rules and restart KlipperScreen**
+- **Restart KlipperScreen**: Execute `systemctl restart KlipperScreen`
+
+## Reverting to XOrg
+
+- Edit `/etc/systemd/system/KlipperScreen.service` and
+  - **Revert the `Environment` line** to this:\
 ```
-udevadm control --reload-rules && udevadm trigger
-service KlipperScreen restart
+Environment="KS_XCLIENT=/home/mks/.KlipperScreen-env/bin/python /home/mks/KlipperScreen/screen.py" BACKEND=X
 ```
-
-{: .note }
-> Debian Trixie comes with cage-0.2.0, which does NOT support screen rotation (see below).
-
-**Reverting to XOrg:**
-
-- Edit `/etc/systemd/system/KlipperScreen.service` and revert it to the first "Environment=" line
-- Restart KlipperScreen: `service KlipperScreen restart`
+  - **Remove (or comment out) the `ExecStartPost` line**
+- **Restart KlipperScreen**: `systemctl restart KlipperScreen`
 
 ----
 
-Note about **cage 0.2.0**
-- Option "-r" does not exist anymore (remove "-rrr" from above command)
-- Incomplete recipe:
-  - Use "wlr-randr" for rotation
-    - Install: `apt install wlr-randr`
-    - Execute: `wlr-randr --output HDMI-A-1 --transform 270`
-
 Note about **screensaver**
 - There is no real screensaver support yet
-- Consider the [backlight-gpio](backlight.html#option-a-direct-access-via-gpios) approach for KlipperScreen.
+- Consider the [backlight-gpio](backlight.html#option-a-direct-access-via-gpios) approach for KlipperScreen, it works with Wayland and XOrg.
 - Incomplete recipe: You may implement your own screensaver using "swayidle", e.g. if you use the [backlight-device](backlight.html#option-b-indirect-access-via-backlight-device-driver) approach.
   - Install: `sudo apt install swayidle`
   - Execute `sudo chown mks:mks /sys/class/backlight/backlight/bl_power`
