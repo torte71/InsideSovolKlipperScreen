@@ -22,12 +22,24 @@ nav_order: 7
 ## Pros and Cons
 
 Pros:
-- Wayland consumes less CPU power
+- Wayland consumes less RAM
 
 Cons:
+- Wayland consumes more CPU power
 - Wayland needs helper script for rotation on Debian Trixie (and newer)
 - Wayland does not support DPMS blanking
 - Wayland is less tested
+
+Benchmark:
+
+| Szenario        | XOrg fbdev (CW)      | XOrg modesetting     | Wayland cage         |
+| :--- | :--- | :--- | :--- |
+| 1_Graph_Anim    | 59.8 FPS / 25.3% CPU | 59.4 FPS / 42.2% CPU | 58.4 FPS / 72.3% CPU |
+| 2_List_Scroll   | 60.1 FPS / 46.8% CPU | 37.0 FPS / 74.6% CPU | 45.3 FPS / 94.5% CPU |
+| 3_Page_Switch   | 59.8 FPS / 27.8% CPU | 55.0 FPS / 53.9% CPU | 52.2 FPS / 89.8% CPU |
+| RAM total       | ~164.5 MB            | ~198.2 MB            | ~140.8 MB            |
+
+Staying with the default setup (simple fbdev) seems the best choice.
 
 ## Setup
 
