@@ -12,13 +12,6 @@ nav_order: 7
 {:toc}
 ----
 
-{: .note }
-> This is experimental and has only been tested with Armbian Bookworm images.
->
-> It does NOT work with Debian Trixie images.
->
-> It has NOT been tested with the original Sovol image at all.
-
 ## Pros and Cons
 
 Pros:
@@ -39,7 +32,7 @@ Benchmark:
 | 3_Page_Switch   | 59.8 FPS / 27.8% CPU | 55.0 FPS / 53.9% CPU | 52.2 FPS / 89.8% CPU |
 | RAM total       | ~164.5 MB            | ~198.2 MB            | ~140.8 MB            |
 
-Staying with the default setup (simple fbdev) seems the best choice.
+**Staying with the default setup (simple fbdev) is the best choice.**
 
 ## Setup
 
